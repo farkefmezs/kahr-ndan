@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Uygulaması</title>
+    <link rel="stylesheet" href="chat.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="particles-js"></div>
+
+    <!-- Auth Container -->
+    <div class="auth-container" id="authContainer">
+        <div class="form-box">
+            <h2>Chat Uygulaması</h2>
+            <p id="formTitle">Giriş Yap</p>
+
+            <div class="input-group">
+                <input type="text" class="input-field" id="usernameInput" required>
+                <label for="usernameInput">Kullanıcı Adı</label>
+                <div class="glow-line"></div>
+            </div>
+
+            <button class="action-btn" id="authBtn">Giriş Yap</button>
+            <div class="auth-link">
+                <span id="toggleText">Hesabın yok mu? <a href="#" onclick="toggleAuthMode(event)">Kaydol</a></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Container -->
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-header">
+            <div class="chat-title">Sohbet Odası</div>
+            <button class="logout-btn" id="logoutBtn">Çıkış Yap</button>
+        </div>
+
+        <div class="chat-layout">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-title">Aktif Kullanıcılar</div>
+                <ul class="user-list" id="userList"></ul>
+
+                <div class="sidebar-title" style="margin-top: 20px;">Özel Sohbetler</div>
+                <ul class="user-list" id="dmList"></ul>
+            </div>
+
+            <!-- Main Chat -->
+            <div class="chat-main">
+                <div class="messages" id="messages"></div>
+
+                <div class="message-input-container">
+                    <button class="emoji-btn" id="emojiBtn">😊</button>
+                    <div class="emoji-picker" id="emojiPicker"></div>
+                    <input type="text" class="message-input" id="messageInput" placeholder="Mesajını yaz...">
+                    <button class="send-btn" id="sendBtn">Gönder</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.4/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="chat.js"></script>
+</body>
+</html>
